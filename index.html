@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PromoMind AI — твой помощник по рекламе и развитию бизнеса">
+<title>PromoMind AI — умный маркетинг</title>
+<style>
+:root {
+  --bg:#0d0b18;
+  --panel:#191529;
+  --purple:#9367ff;
+  --text:#f7f4ff;
+  --muted:#a59db8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 5%;border-bottom:1px solid #29243a;
+  position:sticky;top:0;background:#0d0b18ee;
+  backdrop-filter:blur(12px);z-index:5;gap:12px;
+}
+.logo{font-size:22px;font-weight:bold;white-space:nowrap}
+.logo span{color:var(--purple)}
+button,select,textarea,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px 17px}
+.lang{background:#29233c;color:white}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+nav button{background:transparent;color:#c5bdd7;padding:10px}
+nav button:hover{background:#29233c}
+.hero{
+  text-align:center;padding:75px 20px 45px;
+  background:radial-gradient(ellipse at top,#35205d 0%,transparent 65%);
+}
+.tag{
+  display:inline-block;padding:8px 14px;border-radius:30px;
+  background:#30204e;color:#cbb6ff;font-size:13px;
+}
+h1{font-size:clamp(35px,6vw,65px);margin:25px 0 15px}
+.gradient{
+  background:linear-gradient(90deg,#a88aff,#e2a8ff);
+  -webkit-background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);font-size:17px;line-height:1.6}
+.primary{
+  background:linear-gradient(100deg,#8154ed,#ad70ed);
+  color:white;font-weight:bold;margin-top:20px;
+}
+.container{max-width:1050px;margin:auto;padding:20px}
+.section{display:none;margin:30px 0 60px}
+.section.active{display:block}
+h2{font-size:27px}
+.panel{
+  background:var(--panel);border:1px solid #302943;
+  border-radius:17px;padding:24px;margin:15px 0;
+}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;margin-top:25px;
+}
+.card{
+  background:var(--panel);padding:23px;border:1px solid #302943;
+  border-radius:16px;
+}
+.card .emoji{font-size:29px}
+.card p,.muted{color:var(--muted);line-height:1.6}
+label{display:block;margin:18px 0 9px;font-weight:bold}
+textarea,select,input{
+  width:100%;padding:14px;background:#100e1c;color:white;
+  border:1px solid #393149;border-radius:10px;
+}
+textarea{min-height:110px;resize:vertical}
+.action{background:#7650db;color:white;margin-top:15px}
+.result{
+  display:none;background:#242038;padding:20px;
+  border-radius:12px;margin-top:20px;line-height:1.7;
+  white-space:pre-wrap;
+}
+.secondary{background:#302a42;color:white;margin-top:12px}
+.chat{
+  height:280px;overflow:auto;background:#100e1c;
+  border-radius:12px;padding:15px;margin:15px 0;
+}
+.message{
+  background:#29223c;border-radius:12px;padding:12px;
+  margin:10px 0;max-width:90%;line-height:1.5;
+}
+.message.me{margin-left:auto;background:#593ca4}
+.row{display:flex;gap:9px;align-items:center}
+.row input{flex:1;min-width:0}
+.project{padding:13px;border-bottom:1px solid #393149}
+footer{text-align:center;padding:35px;color:#8e879e}
+small{color:#9189a5}
+@media(max-width:700px){
+ header{padding:14px;flex-wrap:wrap}
+ nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}
+ nav button{white-space:nowrap}
+ .hero{padding-top:45px}
+ .panel{padding:17px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✦ Promo<span>Mind</span> AI</div>
+  <nav>
+    <button onclick="show('home')" data-i="home">Главная</button>
+    <button onclick="show('studio')" data-i="studio">Студия</button>
+    <button onclick="show('rick')" data-i="rick">Рик AI</button>
+    <button onclick="show('ideas')" data-i="ideas">Идеи</button>
+    <button onclick="show('projects')" data-i="projects">Проекты</button>
+    <button onclick="show('pro')" data-i="pro">PRO</button>
+  </nav>
+  <button class="lang" onclick="toggleLang()" id="lang">EN</button>
+</header>
+
+<section class="hero" id="hero">
+  <span class="tag">✦ AI MARKETING ASSISTANT</span>
+  <h1 id="heroTitle">Твоя идея.<br><span class="gradient">Наш интеллект.</span></h1>
+  <p id="heroText">Создавай рекламу, развивай бизнес и находи новые возможности вместе с ИИ.</p>
+  <button class="primary" onclick="show('studio')" id="heroButton">Начать бесплатно →</button>
+</section>
+
+<div class="container">
+
+<section class="section active" id="home">
+  <h2 data-i="features">Возможности PromoMind</h2>
+  <div class="grid">
+    <div class="card"><div class="emoji">🤖</div><h3>Rick AI</h3><p data-i="rickDesc">Твой помощник по маркетингу и бизнесу.</p></div>
+    <div class="card"><div class="emoji">✍️</div><h3 data-i="adTitle">Генератор рекламы</h3><p data-i="adDesc">Создавай привлекательные рекламные тексты.</p></div>
+    <div class="card"><div class="emoji">💡</div><h3 data-i="ideaTitle">Бизнес-идеи</h3><p data-i="ideaDesc">Находи интересные идеи для своего дела.</p></div>
+    <div class="card"><div class="emoji">📁</div><h3 data-i="saveTitle">Мои проекты</h3><p data-i="saveDesc">Сохраняй свои лучшие результаты.</p></div>
+  </div>
+</section>
+
+<section class="section" id="studio">
+  <h2 data-i="studioTitle">✍️ Маркетинговая студия</h2>
+  <p class="muted" data-i="studioDesc">Создай рекламную публикацию за несколько секунд.</p>
+  <div class="panel">
+    <label data-i="what">Что рекламируем?</label>
+    <textarea id="product" placeholder="Например: домашние торты на заказ"></textarea>
+    <label data-i="platform">Площадка</label>
+    <select id="platform">
+      <option>Instagram</option>
+      <option>Telegram</option>
+      <option>ВКонтакте</option>
+      <option>TikTok</option>
+    </select>
+    <label data-i="style">Стиль</label>
+    <select id="style">
+      <option value="friendly">Дружелюбный</option>
+      <option value="business">Деловой</option>
+      <option value="fun">Весёлый</option>
+      <option value="premium">Премиальный</option>
+    </select>
+    <button class="action" onclick="generate()" data-i="generate">✨ Создать рекламу</button>
+    <div class="result" id="adResult">
+      <div id="adOutput"></div>
+      <button class="secondary" onclick="copyAd()" data-i="copy">Скопировать</button>
+      <button class="secondary" onclick="saveAd()" data-i="save">Сохранить проект</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rick">
+  <h2>🤖 Rick AI</h2>
+  <p class="muted" data-i="rickIntro">Твой помощник по рекламе, идеям и развитию бизнеса.</p>
+  <div class="panel">
+    <div class="chat" id="chat">
+      <div class="message" id="welcome">Привет! Я Рик. Чем займёмся сегодня? ✨</div>
+    </div>
+    <div class="row">
+      <input id="chatInput" placeholder="Напиши свой вопрос..." onkeydown="if(event.key==='Enter')sendMessage()">
+      <button class="action" onclick="sendMessage()">➤</button>
+    </div>
+    <small data-i="demo">Демонстрационный режим: ответы пока создаются по шаблонам.</small>
+  </div>
+</section>
+
+<section class="section" id="ideas">
+  <h2 data-i="ideasTitle">💡 Идеи для бизнеса</h2>
+  <p class="muted" data-i="ideasDesc">Попробуй несколько простых направлений.</p>
+  <div class="grid" id="ideaCards"></div>
+  <button class="action" onclick="newIdeas()" data-i="refresh">Другие идеи ↻</button>
+</section>
+
+<section class="section" id="projects">
+  <h2 data-i="projectsTitle">📁 Мои проекты</h2>
+  <div class="panel" id="projectList"></div>
+</section>
+
+<section class="section" id="pro">
+  <div class="panel" style="text-align:center">
+    <div style="font-size:45px">👑</div>
+    <h2>PromoMind PRO</h2>
+    <p class="muted" data-i="proDesc">Больше возможностей для твоего бизнеса.</p>
+    <h1 class="gradient">PRO</h1>
+    <p data-i="coming">Скоро появится!</p>
+    <small data-i="proNote">Оплата и подписки пока не подключены.</small>
+  </div>
+</section>
+
+</div>
+<footer>© 2026 PromoMind AI · <span data-i="footer">Создано для новых идей</span></footer>
+
+<script>
+let language="ru";
+let lastAd="";
+
+const translations={
+ru:{
+home:"Главная",studio:"Студия",rick:"Рик AI",ideas:"Идеи",projects:"Проекты",pro:"PRO",
+heroTitle:'Твоя идея.<br><span class="gradient">Наш интеллект.</span>',
+heroText:"Создавай рекламу, развивай бизнес и находи новые возможности вместе с ИИ.",
+heroButton:"Начать бесплатно →",features:"Возможности PromoMind",
+rickDesc:"Твой помощник по маркетингу и бизнесу.",
+adTitle:"Генератор рекламы",adDesc:"Создавай привлекательные рекламные тексты.",
+ideaTitle:"Бизнес-идеи",ideaDesc:"Находи интересные идеи для своего дела.",
+saveTitle:"Мои проекты",saveDesc:"Сохраняй свои лучшие результаты.",
+studioTitle:"✍️ Маркетинговая студия",
+studioDesc:"Создай рекламную публикацию за несколько секунд.",
+what:"Что рекламируем?",platform:"Площадка",style:"Стиль",
+generate:"✨ Создать рекламу",copy:"Скопировать",save:"Сохранить проект",
+rickIntro:"Твой помощник по рекламе, идеям и развитию бизнеса.",
+welcome:"Привет! Я Рик. Чем займёмся сегодня? ✨",
+demo:"Демонстрационный режим: ответы пока создаются по шаблонам.",
+ideasTitle:"💡 Идеи для бизнеса",ideasDesc:"Попробуй несколько простых направлений.",
+refresh:"Другие идеи ↻",projectsTitle:"📁 Мои проекты",
+proDesc:"Больше возможностей для твоего бизнеса.",coming:"Скоро появится!",
+proNote:"Оплата и подписки пока не подключены.",footer:"Создано для новых идей"
+},
+en:{
+home:"Home",studio:"Studio",rick:"Rick AI",ideas:"Ideas",projects:"Projects",pro:"PRO",
+heroTitle:'Your idea.<br><span class="gradient">Our intelligence.</span>',
+heroText:"Create ads, grow your business and discover new opportunities with AI.",
+heroButton:"Start for free →",features:"Explore PromoMind",
+rickDesc:"Your marketing and business assistant.",
+adTitle:"Ad Generator",adDesc:"Create attractive advertising copy.",
+ideaTitle:"Business Ideas",ideaDesc:"Discover interesting business opportunities.",
+saveTitle:"My Projects",saveDesc:"Save your best creations.",
+studioTitle:"✍️ Marketing Studio",
+studioDesc:"Create an advertising post in seconds.",
+what:"What are you promoting?",platform:"Platform",style:"Style",
+generate:"✨ Generate Ad",copy:"Copy",save:"Save Project",
+rickIntro:"Your assistant for advertising, ideas and business growth.",
+welcome:"Hello! I'm Rick. What shall we work on today? ✨",
+demo:"Demo mode: responses currently use built-in templates.",
+ideasTitle:"💡 Business Ideas",ideasDesc:"Explore some simple business directions.",
+refresh:"More ideas ↻",projectsTitle:"📁 My Projects",
+proDesc:"More opportunities for your business.",coming:"Coming soon!",
+proNote:"Payments and subscriptions are not connected yet.",footer:"Made for new ideas"
+}
+};
+
+function toggleLang(){
+ language=language==="ru"?"en":"ru";
+ document.documentElement.lang=language;
+ document.getElementById("lang").textContent=language==="ru"?"EN":"RU";
+ const t=translations[language];
+ document.querySelectorAll("[data-i]").forEach(el=>{
+  const key=el.dataset.i;
+  if(t[key])el.textContent=t[key];
+ });
+ document.getElementById("heroTitle").innerHTML=t.heroTitle;
+ document.getElementById("heroText").textContent=t.heroText;
+ document.getElementById("heroButton").textContent=t.heroButton;
+ document.getElementById("welcome").textContent=t.welcome;
+ document.getElementById("chatInput").placeholder=language==="ru"?"Напиши свой вопрос...":"Ask your question...";
+ newIdeas();
+}
+
+function show(id){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.getElementById("hero").style.display=id==="home"?"block":"none";
+ if(id==="projects")renderProjects();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function generate(){
+ const p=document.getElementById("product").value.trim();
+ if(!p){alert(language==="ru"?"Напиши, что рекламируем!":"Enter what you are promoting!");return;}
+ const s=document.getElementById("style").value;
+ const intros={
+ friendly:["Привет! 💜 Посмотри, что мы для тебя приготовили:","Hello! 💜 Check out what we have for you:"],
+ business:["Представляем наше предложение!","Introducing our offer!"],
+ fun:["Есть кое-что интересное для тебя! 🎉","Something exciting is waiting for you! 🎉"],
+ premium:["Открой для себя нечто особенное.","Discover something special."]
+ };
+ const endings={
+ friendly:["Будем рады видеть тебя! ❤️","We would love to see you! ❤️"],
+ business:["Свяжитесь с нами, чтобы узнать подробности.","Contact us to learn more."],
+ fun:["Попробуй и поделись впечатлениями! 🚀","Give it a try and share your experience! 🚀"],
+ premium:["Позволь себе лучшее.","Discover the exceptional."]
+ };
+ const i=language==="ru"?0:1;
+ lastAd=intros[s][i]+"\n\n✨ "+p+"\n\n"+endings[s][i]+"\n\n#реклама #бизнес";
+ document.getElementById("adOutput").textContent=lastAd;
+ document.getElementById("adResult").style.display="block";
+}
+
+function copyAd(){
+ navigator.clipboard.writeText(lastAd)
+ .then(()=>alert(language==="ru"?"Скопировано!":"Copied!"))
+ .catch(()=>alert(language==="ru"?"Скопируй текст вручную.":"Please copy manually."));
+}
+
+function getProjects(){
+ try{return JSON.parse(localStorage.getItem("pmProjects")||"[]")}
+ catch(e){return []}
+}
+
+function saveAd(){
+ if(!lastAd)return;
+ const list=getProjects();
+ list.unshift({text:lastAd,date:new Date().toLocaleDateString()});
+ localStorage.setItem("pmProjects",JSON.stringify(list.slice(0,30)));
+ alert(language==="ru"?"Проект сохранён!":"Project saved!");
+}
+
+function renderProjects(){
+ const list=getProjects();
+ document.getElementById("projectList").innerHTML=list.length?
+ list.map((p,i)=>`<div class="project"><small>${p.date}</small><p>${escapeHTML(p.text)}</p><button class="secondary" onclick="deleteProject(${i})">${language==="ru"?"Удалить":"Delete"}</button></div>`).join("")
+ :`<p class="muted">${language==="ru"?"Пока нет сохранённых проектов.":"No saved projects yet."}</p>`;
+}
+
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function deleteProject(i){
+ const list=getProjects();
+ list.splice(i,1);
+ localStorage.setItem("pmProjects",JSON.stringify(list));
+ renderProjects();
+}
+
+function sendMessage(){
+ const input=document.getElementById("chatInput");
+ const q=input.value.trim();
+ if(!q)return;
+ const chat=document.getElementById("chat");
+ const user=document.createElement("div");
+ user.className="message me";
+ user.textContent=q;
+ chat.appendChild(user);
+ const reply=document.createElement("div");
+ reply.className="message";
+ const lower=q.toLowerCase();
+ if(language==="ru"){
+  if(lower.includes("реклам"))reply.textContent="Давай создадим яркую рекламу! Открой Маркетинговую студию, опиши товар и выбери стиль. ✨";
+  else if(lower.includes("бизнес")||lower.includes("заработ"))reply.textContent="Начни с небольшой услуги или цифрового продукта. Сначала проверь, интересен ли он потенциальным клиентам. 💡";
+  else reply.textContent="Интересная задача! Расскажи подробнее, что хочешь продвинуть. Я помогу придумать план! 🚀";
+ }else{
+  if(lower.includes("ad")||lower.includes("marketing"))reply.textContent="Let's create an engaging ad! Open Marketing Studio, describe your product and choose a style. ✨";
+  else if(lower.includes("business")||lower.includes("money"))reply.textContent="Start with a small service or digital product. First, test whether potential customers are interested. 💡";
+  else reply.textContent="Interesting challenge! Tell me more about what you want to promote. Let's make a plan! 🚀";
+ }
+ chat.appendChild(reply);
+ input.value="";
+ chat.scrollTop=chat.scrollHeight;
+}
+
+const ruIdeas=[
+["🎨","Дизайн для соцсетей","Создание простых рекламных макетов."],
+["📱","Ведение соцсетей","Помощь небольшим компаниям с публикациями."],
+["📚","Цифровые шаблоны","Продажа планеров и готовых макетов."],
+["🎁","Подарочные наборы","Небольшой магазин тематических подарков."],
+["✍️","Тексты для бизнеса","Создание описаний товаров и услуг."],
+["🌐","Простые сайты","Создание сайтов-визиток."]
+];
+const enIdeas=[
+["🎨","Social Media Design","Creating simple advertising visuals."],
+["📱","Social Media Management","Helping small businesses with posts."],
+["📚","Digital Templates","Selling planners and ready-made designs."],
+["🎁","Gift Boxes","A small themed gift shop."],
+["✍️","Business Copywriting","Writing product and service descriptions."],
+["🌐","Simple Websites","Building basic business websites."]
+];
+
+function newIdeas(){
+ const ideas=language==="ru"?ruIdeas:enIdeas;
+ document.getElementById("ideaCards").innerHTML=ideas.map(x=>
+ `<div class="card"><div class="emoji">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`
+ ).join("");
+}
+
+newIdeas();
+</script>
+</body>
+  </html>
+  
